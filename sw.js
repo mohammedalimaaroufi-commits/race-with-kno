@@ -1,7 +1,7 @@
 // Keeps the whole game on the device, so it opens without internet after the first visit.
 // When a new index.html is uploaded, raise the number below.
-const NAME='sabiq-kno-7.0',FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+const NAME='sabiq-kno-8.0',FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('sabiq-kno-')&&n!==NAME).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 // Models, music and voice are in the folder a. Their names change when they change, so a kept copy is always the right one.
 const BIG='kno-files',keep=async q=>{const c=await caches.open(BIG),h=await c.match(q);if(h)return h;const r=await fetch(q);if(r.ok)await c.put(q,r.clone());return r};
